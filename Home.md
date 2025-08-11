@@ -1,11 +1,15 @@
 # Welcome to the DataVizHub Project Wiki
 
+[![Chat with DataVizHub Helper Bot](https://img.shields.io/badge/ChatGPT-DataVizHub_Helper_Bot-00A67E?logo=openai&logoColor=white)](https://chatgpt.com/g/g-6897a3dd5a7481918a55ebe3795f7a26-datavizhub-helper-bot) [![API Documentation](https://img.shields.io/badge/docs-API-blue)](https://noaa-gsl.github.io/datavizhub/api/)
+
 DataVizHub is an open-source Python framework for building powerful, reproducible data-driven visualizations. Originally developed to produce 2:1 equirectangular global imagery and animations for NOAA’s Science On a Sphere platform, it is designed as a modular pipeline that handles data acquisition, processing, rendering, and dissemination. Our goal is to make it as useful to developers building custom workflows as it is to educators and the public exploring scientific data.
 
 This wiki is the central hub for architecture overviews, design goals, and best practices, along with guides, examples, and reference materials to help you get the most out of DataVizHub—whether you’re generating high-resolution geophysical maps, creating animations, or extending the platform into new domains.
 Mission Statement
 
 To empower scientists, educators, and the public with an accessible, extensible, and open-source toolkit for transforming raw data into compelling, accurate, and educational visual stories—bridging the gap between complex scientific information and clear, engaging visualizations.
+
+If it helps, there is an easy to understand [introduction](https://github.com/NOAA-GSL/datavizhub/wiki/Introduction).
 
 ## Core Principles
 
