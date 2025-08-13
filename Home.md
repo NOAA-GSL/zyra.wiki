@@ -23,3 +23,7 @@ If it helps, there is an easy to understand [introduction](https://github.com/NO
 ## Research
 
 - [Enhancing DataVizHub Through Insights from Similar Tools](https://github.com/NOAA-GSL/datavizhub/wiki/Enhancing-DataVizHub-Through-Insights-from-Similar-Tools)
+
+## Implementation
+
+- [Visualization Module](https://github.com/NOAA-GSL/datavizhub/wiki/DataVizHub-Visualization-Module-%E2%80%90-Implementation-Checklist)
