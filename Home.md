@@ -29,3 +29,4 @@ If it helps, there is an easy to understand [introduction](https://github.com/NO
 - [Visualization Module](https://github.com/NOAA-GSL/datavizhub/wiki/DataVizHub-Visualization-Module-%E2%80%90-Implementation-Checklist)
 - [CLI Expansion Plan](https://github.com/NOAA-GSL/datavizhub/wiki/DataVizHub-CLI-Expansion-Plan-with-Pipeline-Configs-and-Connectors-Refactor)
 - [DataVizHub FastAPI Service](https://github.com/NOAA-GSL/datavizhub/wiki/DataVizHub-FastAPI-Service-for-Remote-CLI-Execution-(with-Logging-&-Exit-Codes))
+- [n8n Integration Plan](https://github.com/NOAA-GSL/datavizhub/wiki/n8n-Integration-Plan-for-DataVizHub)
