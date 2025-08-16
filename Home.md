@@ -30,3 +30,4 @@ If it helps, there is an easy to understand [introduction](https://github.com/NO
 - [CLI Expansion Plan](https://github.com/NOAA-GSL/datavizhub/wiki/DataVizHub-CLI-Expansion-Plan-with-Pipeline-Configs-and-Connectors-Refactor)
 - [DataVizHub FastAPI Service](https://github.com/NOAA-GSL/datavizhub/wiki/DataVizHub-FastAPI-Service-for-Remote-CLI-Execution-(with-Logging-&-Exit-Codes))
 - [n8n Integration Plan](https://github.com/NOAA-GSL/datavizhub/wiki/n8n-Integration-Plan-for-DataVizHub)
+- [Migrate Acquisitions to Connectors](https://github.com/NOAA-GSL/datavizhub/wiki/Transition-Plan:-Replicating-rtvideo.py-and-Removing-acquisition)
