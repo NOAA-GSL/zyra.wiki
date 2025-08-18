@@ -33,3 +33,4 @@ If it helps, there is an easy to understand [introduction](https://github.com/NO
 - [Migrate Acquisitions to Connectors](https://github.com/NOAA-GSL/datavizhub/wiki/Transition-Plan:-Replicating-rtvideo.py-and-Removing-acquisition)
 - [Search / Data Discovery](https://github.com/NOAA-GSL/datavizhub/wiki/Implementation-Plan:-Search---Data-Discovery)
 - [Subset Processor](https://github.com/NOAA-GSL/datavizhub/wiki/Implementation-Plan:-%60subset%60-Processor-for-DataVizHub)
+- [CLI Wizard](https://github.com/NOAA-GSL/datavizhub/wiki/Implementation-Plan:-%60wizard%60-CLI-for-DataVizHub)
