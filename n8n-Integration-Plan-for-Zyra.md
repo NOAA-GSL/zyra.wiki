@@ -1,6 +1,6 @@
 ## 1. Goal
-- Build `n8n-nodes-datavizhub`, a custom n8n node package that:
-  - Wraps DataVizHub FastAPI calls.
+- Build `n8n-nodes-zyra`, a custom n8n node package that:
+  - Wraps Zyra FastAPI calls.
   - Exposes one node type per CLI module: **Acquire**, **Process**, **Visualize**, **Decimate**.
   - Dynamically loads available commands for each module from the API.
   - Returns execution logs and exit codes to the workflow.
@@ -10,10 +10,10 @@
 
 ## 2. Node Package Structure
 ```
-n8n-nodes-datavizhub/
+n8n-nodes-zyra/
     package.json
     credentials/
-        DataVizHubApi.credentials.ts
+        zyraApi.credentials.ts
     nodes/
         Acquire.node.ts
         Process.node.ts
@@ -25,7 +25,7 @@ n8n-nodes-datavizhub/
 ---
 
 ## 3. Credentials
-**`DataVizHubApi.credentials.ts`**
+**`zyraApi.credentials.ts`**
 - Stores:
   - Base URL of the FastAPI service.
   - API key (if authentication enabled).
@@ -84,7 +84,7 @@ Each node:
 
 Example `execute()` snippet:
 ```ts
-const creds = await this.getCredentials('dataVizHubApi');
+const creds = await this.getCredentials('zyraApi');
 const response = await this.helpers.httpRequest({
     method: 'POST',
     url: `${creds.baseUrl}/cli/run`,
@@ -150,17 +150,17 @@ return [this.helpers.returnJsonArray({
 - Minimal number of nodes (4 core types).
 - Easy to maintain — adding a CLI command only updates API output.
 - Dynamic parameters keep UI relevant and avoid clutter.
-- Clear mapping to DataVizHub CLI structure.
+- Clear mapping to Zyra CLI structure.
 
 ---
 
 ## 10. Future Extension
 - Auto-generate "shortcut" nodes for high-use functions.
-- Allow saving n8n workflows as DataVizHub pipeline configs.
+- Allow saving n8n workflows as Zyra pipeline configs.
 
 
 ### Visualization Node
-**Purpose:** Render visual outputs from processed or raw data using the DataVizHub visualization module.
+**Purpose:** Render visual outputs from processed or raw data using the Zyra visualization module.
 
 **CLI Stage:** `visualize`
 
