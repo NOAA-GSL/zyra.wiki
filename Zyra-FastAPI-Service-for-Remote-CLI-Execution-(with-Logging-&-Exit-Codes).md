@@ -1,5 +1,5 @@
 ## Goal
-Expose the full 4-stage DataVizHub CLI as a FastAPI web service with:
+Expose the full 4-stage Zyra CLI as a FastAPI web service with:
 - Sync and async execution modes.
 - File uploads and result downloads.
 - Real-time progress streaming via WebSockets.
@@ -11,7 +11,7 @@ Expose the full 4-stage DataVizHub CLI as a FastAPI web service with:
 ## 1. Project Structure
 
 ```
-src/datavizhub/api/
+src/zyra/api/
     __init__.py
     server.py           # FastAPI app entrypoint
     routers/
@@ -60,7 +60,7 @@ Response (async):
 
 ### 2.2 Upload Data
 **POST /upload** (multipart form)  
-- Accepts file upload, stores in `/tmp/datavizhub_uploads/`, returns `file_id`.
+- Accepts file upload, stores in `/tmp/zyra_uploads/`, returns `file_id`.
 
 ### 2.3 Download Results
 **GET /jobs/{job_id}/download**  
@@ -124,11 +124,11 @@ def run_cli(stage, command, args):
 ## 4. Bonus Features Implementation
 
 ### 4.1 File Upload Handling
-- Save uploaded files to `/tmp/datavizhub_uploads/` with UUID names.
+- Save uploaded files to `/tmp/zyra_uploads/` with UUID names.
 - Allow CLI args to reference `file_id`.
 
 ### 4.2 Result Download
-- Store output in `/tmp/datavizhub_results/{job_id}`.
+- Store output in `/tmp/zyra_results/{job_id}`.
 - Direct file download endpoint.
 
 ### 4.3 WebSocket Streaming
@@ -151,7 +151,7 @@ def run_cli(stage, command, args):
 
 ### 6.1 Local Dev
 ```bash
-uvicorn datavizhub.api.server:app --reload --host 0.0.0.0 --port 8000
+uvicorn zyra.api.server:app --reload --host 0.0.0.0 --port 8000
 ```
 
 ### 6.2 Production
@@ -168,8 +168,8 @@ uvicorn datavizhub.api.server:app --reload --host 0.0.0.0 --port 8000
 ```bash
 #!/usr/bin/env bash
 set -e
-cd /workspace/datavizhub
-uvicorn datavizhub.api.server:app --reload --host 0.0.0.0 --port 8000
+cd /app/zyra
+uvicorn zyra.api.server:app --reload --host 0.0.0.0 --port 8000
 ```
 Make executable:
 ```bash
@@ -180,17 +180,40 @@ chmod +x scripts/start-api.sh
 `.devcontainer/devcontainer.json`:
 ```json
 {
-  "name": "DataVizHub Dev",
-  "dockerFile": "Dockerfile",
-  "postCreateCommand": "pip install -e .",
-  "postStartCommand": "./scripts/start-api.sh",
-  "forwardPorts": [8000]
+  "name": "zyra-dev",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "zyra",
+  "workspaceFolder": "/app",
+  "overrideCommand": false,
+
+  // Ensures VS Code starts the right services
+  "runServices": ["zyra", "redis"],
+  "composeProfiles": ["dev"],
+
+  "customizations": {
+    "vscode": {
+      "settings": {},
+      "extensions": [
+        "ms-python.python",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  },
+
+  // Forward API & Redis ports
+  "forwardPorts": [8000, 6379],
+
+  // Inject secrets cleanly
+  "runArgs": ["--env-file", ".env"]
 }
+
 ```
 
 ### 7.3 Background Mode (optional)
 ```json
-"postStartCommand": "nohup ./scripts/start-api.sh > /workspace/datavizhub/api.log 2>&1 &"
+"postStartCommand": "nohup ./scripts/start-api.sh > /workspace/zyra/api.log 2>&1 &"
 ```
 
 ---
