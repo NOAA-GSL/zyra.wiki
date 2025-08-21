@@ -36,7 +36,7 @@ jobs:
       - name: Checkout wiki repo
         uses: actions/checkout@v4
         with:
-          repository: NOAA-GSL/datavizhub.wiki
+          repository: NOAA-GSL/zyra.wiki
           path: wiki
 
       - name: Sync wiki into docs/wiki
@@ -93,7 +93,7 @@ Install `myst-parser` via Poetry or pip.
 In `docs/source/index.rst`:
 
 ```rst
-Welcome to DataVizHub's Documentation
+Welcome to Zyra's Documentation
 =====================================
 
 .. toctree::
@@ -108,9 +108,9 @@ Welcome to DataVizHub's Documentation
 Create `docs/wiki/index.md`:
 
 ```markdown
-# DataVizHub Wiki
+# Zyra Wiki
 
-This section mirrors the official [GitHub Wiki](https://github.com/NOAA-GSL/datavizhub/wiki).
+This section mirrors the official [GitHub Wiki](https://github.com/NOAA-GSL/zyra/wiki).
 
 Contents are synced automatically.
 ```
