@@ -1,4 +1,4 @@
-# Introduction to DataVizHub
+# Introduction to Zyra
 
 ---
 
@@ -9,7 +9,7 @@
 
 ## Kid Version
 Imagine you have a big box of LEGO bricks mixed together — some from space sets, some from castles, some from race cars.  
-**DataVizHub** is like a magical robot helper that:
+**Zyra** is like a magical robot helper that:
 1. **Finds** the bricks you want (getting data from the internet or your computer)  
 2. **Puts them in order** (sorting and cleaning the data)  
 3. **Builds something amazing** (turning the data into pictures, videos, or maps you can show to friends).  
@@ -19,7 +19,7 @@ It makes science data less messy and more fun to look at.
 ---
 
 ## High School Version
-DataVizHub is a Python tool that:
+Zyra is a Python tool that:
 - **Collects** data from many sources like websites, cloud storage, and special science file formats.  
 - **Processes** it so it’s easier to work with (cutting, reshaping, converting formats).  
 - **Visualizes** it in charts, maps, and animations.  
@@ -34,7 +34,7 @@ It’s modular — you can swap out any step for your own custom tool.
 ---
 
 ## College Version
-DataVizHub is an open-source, modular Python framework for reproducible scientific data workflows.  
+Zyra is an open-source, modular Python framework for reproducible scientific data workflows.  
 It organizes work into **four layers**:
 1. **Acquisition Layer** – Connects to FTP, HTTP/S, S3, and local sources; supports GRIB, NetCDF, GeoTIFF, and streaming video.  
 2. **Processing Layer** – Extracts subsets, applies transformations, and converts between scientific formats. Includes tools like `VideoProcessor` and `GRIBDataProcessor`.  
@@ -47,7 +47,7 @@ The system is designed for **flexibility**, **reproducibility**, and **interoper
 
 ## White Paper Version
 **Abstract:**  
-DataVizHub is a composable Python framework for end-to-end scientific data workflows, enabling acquisition, transformation, and visualization across diverse environmental and geospatial datasets. It is designed to address reproducibility, modularity, and interoperability challenges in modern data science.  
+Zyra is a composable Python framework for end-to-end scientific data workflows, enabling acquisition, transformation, and visualization across diverse environmental and geospatial datasets. It is designed to address reproducibility, modularity, and interoperability challenges in modern data science.  
 
 **Architecture:**  
 - **Acquisition Managers** implement standardized connect/list/fetch/upload APIs for heterogeneous data sources (e.g., `FTPManager`, `HTTPManager`, `S3Manager`).  
