@@ -14,7 +14,7 @@ Transform the existing CLI into a complete, modular, four-stage pipeline:
 ## 1. Refactor CLI Structure
 
 ### 1.1 Top-Level Groups
-- Modify `src/datavizhub/cli.py`:
+- Modify `src/zyra/cli.py`:
   - Create **four top-level subparsers**: `acquire`, `process`, `visualize`, `decimate`, plus `run`.
   - Remove existing flat commands (`decode-grib2`, `convert-format`, etc.) and nest under `process`.
 
@@ -26,8 +26,8 @@ def register_cli(subparsers):
 ```
 - `cli.py` calls:
 ```python
-from datavizhub.connectors import ingest, egress
-from datavizhub import processing, visualization
+from zyra.connectors import ingest, egress
+from zyraimport processing, visualization
 
 ingest.register_cli(acquire_subparser)
 processing.register_cli(process_subparser)
@@ -40,7 +40,7 @@ egress.register_cli(decimate_subparser)
 ## 2. Connectors Module Structure
 
 ```
-src/datavizhub/connectors/
+src/zyra/connectors/
     backends/
         s3.py
         http.py
@@ -76,7 +76,7 @@ src/datavizhub/connectors/
 
 ---
 
-## 3. Processing (`src/datavizhub/processing/`)
+## 3. Processing (`src/zyra/processing/`)
 - Move existing CLI functions into `process` namespace:
   - `decode-grib2`
   - `extract-variable`
@@ -90,7 +90,7 @@ src/datavizhub/connectors/
 
 ---
 
-## 4. Visualization (`src/datavizhub/visualization/`)
+## 4. Visualization (`src/zyra/visualization/`)
 - New commands:
   - `visualize plot --type contour|timeseries --var <name>`
   - `visualize colormap --set <name>`
@@ -104,7 +104,7 @@ src/datavizhub/connectors/
 ## 5. Shared Features
 
 ### 5.1 I/O Utilities
-`src/datavizhub/utils/io_utils.py`:
+`src/zyra/utils/io_utils.py`:
 ```python
 def open_input(path_or_dash):
     return sys.stdin.buffer if path_or_dash == "-" else open(path_or_dash, "rb")
@@ -125,8 +125,8 @@ def open_output(path_or_dash):
 
 ### 6.1 CLI Usage
 ```bash
-datavizhub run pipeline.yaml
-datavizhub run pipeline.yaml --set var=temp --set output=out.png
+zyra run pipeline.yaml
+zyra run pipeline.yaml --set var=temp --set output=out.png
 ```
 
 ### 6.2 YAML Example
@@ -163,7 +163,7 @@ stages:
 ```
 
 ### 6.3 Implementation
-- New module: `src/datavizhub/pipeline_runner.py`
+- New module: `src/zyra/pipeline_runner.py`
 - Parse config → apply overrides → execute stages sequentially via pipes or function calls.
 
 ---
