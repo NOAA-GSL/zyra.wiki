@@ -9,10 +9,10 @@ This reduces download size, speeds up visualization, and aligns with cloud-effic
 ---
 
 ## 2. **Placement in Pipeline**
-- New processor module: `src/datavizhub/processing/subset_processor.py`  
+- New processor module: `src/zyra/processing/subset_processor.py`  
 - Exposed in CLI as:
   ```bash
-  datavizhub process subset \\
+  zyra process subset \\
     --input file.grib2 \\
     --bbox "-110,35,-100,45" \\
     --output subset.grib2
@@ -46,7 +46,7 @@ This reduces download size, speeds up visualization, and aligns with cloud-effic
 ## 4. **CLI Design**
 Proposed options:
 ```bash
-datavizhub process subset \\
+zyra process subset \\
   --input hrrr.grib2 \\
   --bbox "-110,35,-100,45" \\   # lon_min, lat_min, lon_max, lat_max
   --output colorado.grib2
