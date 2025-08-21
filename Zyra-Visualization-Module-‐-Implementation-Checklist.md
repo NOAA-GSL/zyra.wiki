@@ -1,5 +1,5 @@
 ## 1. Setup & Structure
-- [ ] Create `src/datavizhub/visualization/` directory.
+- [ ] Create `src/zyra/visualization/` directory.
 - [ ] Add `__init__.py` to mark as package.
 - [ ] Create `base.py` with `VisualizationBase` class:
   - Handles loading xarray, pandas, numpy.
@@ -38,7 +38,7 @@
 - [ ] Ensure each command calls its corresponding Python function.
 - [ ] Test CLI entry by running visualization module directly:
 ```bash
-python -m datavizhub.visualization.cli contour --input data.nc ...
+python -m zyra.visualization.cli contour --input data.nc ...
 ```
 
 ## 5. API Preparation (Stub Functions)
