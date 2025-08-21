@@ -6,7 +6,7 @@ chain stages via stdin/stdout.
 
 **CLI Groups:** `acquire`, `process`, `visualize`, `decimate`
 
-**Runner:** `datavizhub run pipeline.yaml` executes the stages in order, strea
+**Runner:** `zyra run pipeline.yaml` executes the stages in order, strea
 ming bytes between them.
 
 **Overview**
@@ -24,25 +24,25 @@ tage aliases:
 **Sample Pipelines**
 
 - **nc_passthrough.yaml:** Reads NetCDF from stdin, writes NetCDF to stdout.
-  - Command: `cat tests/testdata/demo.nc | datavizhub run samples/pipelines/nc_p
+  - Command: `cat tests/testdata/demo.nc | zyra run samples/pipelines/nc_p
 assthrough.yaml > out.nc`
   - Stages: `process convert-format - netcdf --stdout`
 
 - **nc_to_file.yaml:** Reads NetCDF from stdin, writes a local file.
-  - Command: `cat tests/testdata/demo.nc | datavizhub run samples/pipelines/nc_t
+  - Command: `cat tests/testdata/demo.nc | zyra run samples/pipelines/nc_t
 o_file.yaml`
   - Stages: `process convert-format - netcdf --stdout → decimate local - out.nc`
 
 - **extract_variable_to_file.yaml:** Extracts a variable (e.g., TMP), converts t
 o NetCDF, saves locally.
-  - Command: `cat tests/testdata/demo.nc | datavizhub run samples/pipelines/extr
+  - Command: `cat tests/testdata/demo.nc | zyra run samples/pipelines/extr
 act_variable_to_file.yaml`
   - Stages: `process extract-variable - "TMP" → process convert-format - netcdf 
 --stdout → decimate local - temperature.nc`
 
 - **compose_video_to_local.yaml:** Composes frames to MP4 and writes the result 
 locally.
-  - Command: `datavizhub run samples/pipelines/compose_video_to_local.yaml`
+  - Command: `zyra run samples/pipelines/compose_video_to_local.yaml`
   - Note: Needs a `frames/` directory containing `frame_*.png`. FFmpeg should be
  installed or the compose step gracefully skips.
 
@@ -66,14 +66,14 @@ d is preferred for maintainability.
 
 **Dry Run & Debugging**
 
-- **Preview execution (text):** `datavizhub run pipeline.yaml --dry-run`
-- **Structured argv (JSON):** `datavizhub run pipeline.yaml --dry-run --print-ar
+- **Preview execution (text):** `zyra run pipeline.yaml --dry-run`
+- **Structured argv (JSON):** `zyra run pipeline.yaml --dry-run --print-ar
 gv-format=json`
   - Output structure:
     - [
-      {"stage": 1, "name": "acquire", "argv": ["datavizhub", "acquire", "http", 
+      {"stage": 1, "name": "acquire", "argv": ["zyra", "acquire", "http", 
 "https://..."]},
-      {"stage": 2, "name": "process", "argv": ["datavizhub", "process", "convert
+      {"stage": 2, "name": "process", "argv": ["zyra", "process", "convert
 -format", "-", "netcdf"]}
     ]
 - **Continue on error:** `--continue-on-error` runs remaining stages even if one
@@ -94,7 +94,7 @@ or S3/FTP/Vimeo.
 
 **Quick Reference**
 
-- **Run pipelines:** `datavizhub run pipeline.yaml`
+- **Run pipelines:** `zyra run pipeline.yaml`
 - **Override examples:**
   - Global: `--set var=TMP`
   - Stage name: `--set processing.var=TMP`
