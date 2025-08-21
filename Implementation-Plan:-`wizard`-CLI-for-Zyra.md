@@ -1,5 +1,5 @@
 ## 1. **Use Case & Goals**
-- Provide an **interactive CLI assistant** that helps users build DataVizHub workflows and answer questions.  
+- Provide an **interactive CLI assistant** that helps users build Zyra workflows and answer questions.  
 - Use **LLMs (OpenAI, Ollama, etc.)** as backends, configurable via CLI flags or config file.  
 - Enable natural-language driven workflows like:
   - "Fetch the latest HRRR 2m temperature for Colorado and make a heatmap."
@@ -11,30 +11,30 @@ This lowers the entry barrier for new users and accelerates power users.
 ---
 
 ## 2. **Placement in Pipeline**
-- New CLI command: `datavizhub wizard`  
+- New CLI command: `zyra wizard`  
 - Mode options:
   - **Interactive session** (conversational Q&A)  
   - **One-shot query** (single prompt → command output)  
 
 Example:
 ```bash
-datavizhub wizard
+zyra wizard
 ```
 or
 ```bash
-datavizhub wizard --prompt "Get me the latest HRRR 2m temperature for Colorado."
+zyra wizard --prompt "Get me the latest HRRR 2m temperature for Colorado."
 ```
 
 ---
 
 ## 3. **Technical Approach**
 ### a. **LLM Provider Abstraction**
-- Implement `src/datavizhub/wizard/llm_client.py` with pluggable backends:
+- Implement `src/zyra/wizard/llm_client.py` with pluggable backends:
   - **OpenAI API** (default, configurable with `OPENAI_API_KEY`).
   - **Ollama** (local models, configurable with host/port).
 - Configurable via:
   - CLI flag: `--provider openai|ollama`
-  - Env vars: `DATAVIZHUB_LLM_PROVIDER`, `DATAVIZHUB_LLM_MODEL`
+  - Env vars: `ZYRA_LLM_PROVIDER`, `ZYRA_LLM_MODEL`
 
 ### b. **Workflow Translation**
 - User query → LLM → Suggested CLI command(s).
@@ -43,9 +43,9 @@ datavizhub wizard --prompt "Get me the latest HRRR 2m temperature for Colorado."
   1. User: "Subset HRRR to Colorado and make a heatmap."
   2. LLM: Generates:
      ```bash
-     datavizhub acquire s3://... --pattern ":TMP:2 m" --output tmp.grib2
-     datavizhub process subset --input tmp.grib2 --bbox "-110,35,-100,45" --output co.grib2
-     datavizhub visualize co.grib2 --type heatmap --output co.png
+     zyra acquire s3://... --pattern ":TMP:2 m" --output tmp.grib2
+     zyra    process subset --input tmp.grib2 --bbox "-110,35,-100,45" --output co.grib2
+     zyra visualize co.grib2 --type heatmap --output co.png
      ```
   3. User confirms execution.
 
@@ -65,27 +65,27 @@ Examples:
 
 **Interactive mode:**
 ```bash
-datavizhub wizard
+zyra wizard
 ```
 Output:
 ```
-Welcome to DataVizHub Wizard! How can I help?
+Welcome to Zyra Wizard! How can I help?
 > Subset HRRR to Colorado and make a heatmap.
 I suggest:
-  datavizhub acquire ...
-  datavizhub process subset ...
-  datavizhub visualize ...
+  zyra acquire ...
+  zyra process subset ...
+  zyra visualize ...
 Execute these? (y/n)
 ```
 
 **One-shot mode:**
 ```bash
-datavizhub wizard --prompt "Convert hrrr.grib2 to NetCDF."
+zyra wizard --prompt "Convert hrrr.grib2 to NetCDF."
 ```
 
 **Custom model:**
 ```bash
-datavizhub wizard --provider ollama --model mistral
+zyra wizard --provider ollama --model mistral
 ```
 
 ---
@@ -105,10 +105,10 @@ datavizhub wizard --provider ollama --model mistral
 - **MVP**: One-shot queries with OpenAI backend.  
 - **Phase 2**: Interactive mode with context memory.  
 - **Phase 3**: Ollama support for offline/local LLMs.  
-- **Phase 4**: Config file (`~/.datavizhub_wizard.yaml`) for provider defaults.  
+- **Phase 4**: Config file (`~/.zyra_wizard.yaml`) for provider defaults.  
 - **Phase 5**: Advanced features — autocomplete, explain commands, suggest optimizations.
 
 ---
 
 **Summary**  
-The `wizard` CLI will let users build and run DataVizHub workflows using natural language, powered by configurable LLMs (OpenAI/Ollama). MVP: generate CLI commands, confirm with user, execute. Future: richer interactions, config, offline/local models.
+The `wizard` CLI will let users build and run Zyra workflows using natural language, powered by configurable LLMs (OpenAI/Ollama). MVP: generate CLI commands, confirm with user, execute. Future: richer interactions, config, offline/local models.
