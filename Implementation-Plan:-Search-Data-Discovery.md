@@ -1,5 +1,5 @@
 ## Phase 1: Module Scaffolding
-- [ ] Create `src/datavizhub/connectors/discovery/` for discovery logic.
+- [ ] Create `src/zyra/connectors/discovery/` for discovery logic.
 - [ ] Define a **`DiscoveryBackend` interface** (similar to connector backends) with methods like:
   ```python
   class DiscoveryBackend:
@@ -20,7 +20,7 @@
 ## Phase 3: Integration with CLI
 - [ ] Extend CLI (`cli.py`) with a new command:
   ```bash
-  datavizhub search "NOAA GFS forecast"
+  zyra search "NOAA GFS forecast"
   ```
 - [ ] CLI should call discovery backends, print results as a table:
   ```
@@ -41,7 +41,7 @@
 ## Phase 5: Connectors Integration
 - [ ] Allow direct ingestion from search results:
   ```bash
-  datavizhub search "GFS" --select 1 | datavizhub ingest -
+  zyra search "GFS" --select 1 | zyra ingest -
   ```
 - [ ] Support programmatic chaining:
   ```python
