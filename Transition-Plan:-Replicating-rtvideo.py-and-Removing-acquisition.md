@@ -104,7 +104,7 @@ Treat Vimeo as **upload-only sink connector**.
 - Add `transform` stage type for structured metadata (e.g. start/end dates → JSON).  
 - CLI support example:
   ```bash
-  datavizhub run pipeline.yaml --set fetch_images.since=2024-08-01
+  zyra run pipeline.yaml --set fetch_images.since=2024-08-01
   ```
 
 ---
