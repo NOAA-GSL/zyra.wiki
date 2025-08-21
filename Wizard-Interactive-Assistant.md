@@ -1,17 +1,17 @@
 ## Overview
-The Wizard is an interactive and one‑shot assistant that turns natural‑language requests into runnable `datavizhub` CLI commands. It can preview suggested commands, ask for confirmation, and execute them in sequence.
+The Wizard is an interactive and one‑shot assistant that turns natural‑language requests into runnable `zyra` CLI commands. It can preview suggested commands, ask for confirmation, and execute them in sequence.
 
-- Command: `datavizhub wizard`
+- Command: `zyra wizard`
 - Modes: interactive REPL or one‑shot via `--prompt`
 - Providers: OpenAI, Ollama, or a network‑free mock
 
-This implements the MVP from the wiki plan “Implementation-Plan:-`wizard`-CLI-for-DataVizHub.md”.
+This implements the MVP from the wiki plan “Implementation-Plan:-`wizard`-CLI-for-Zyra.md”.
 
 ## Quick Start
 - Interactive:
-  - `datavizhub wizard`
+  - `zyra wizard`
 - One‑shot:
-  - `datavizhub wizard --prompt "Convert hrrr.grib2 to NetCDF." --dry-run`
+  - `zyra wizard --prompt "Convert hrrr.grib2 to NetCDF." --dry-run`
 
 ## Options
 - `--prompt TEXT`: One‑shot query; without it, starts interactive mode.
@@ -20,7 +20,7 @@ This implements the MVP from the wiki plan “Implementation-Plan:-`wizard`-CLI-
 - `--dry-run`: Show suggested commands but do not execute them.
 - `-y, --yes`: Auto‑confirm execution without prompting.
 - `--max-commands N`: Limit the number of commands to run.
-- `--log`: Log prompts, replies, and command executions to `~/.datavizhub/wizard_logs/*.jsonl`.
+- `--log`: Log prompts, replies, and command executions to `~/.zyra/wizard_logs/*.jsonl`.
 - `--log-raw-llm`: Include the full raw LLM response in logs.
 - `--show-raw`: Print the full raw LLM output to stdout before parsing.
 - `--explain`: Show suggested commands with inline `#` comments preserved (preview only).
@@ -41,8 +41,8 @@ This implements the MVP from the wiki plan “Implementation-Plan:-`wizard`-CLI-
   - No network, returns simple deterministic suggestions for testing.
 
 Additional env overrides:
-- `DATAVIZHUB_LLM_PROVIDER`: default provider (`openai`, `ollama`, or `mock`).
-- `DATAVIZHUB_LLM_MODEL`: default model name for the chosen provider.
+- `ZYRA_LLM_PROVIDER`: default provider (`openai`, `ollama`, or `mock`).
+- `ZYRA_LLM_MODEL`: default model name for the chosen provider.
 
 ## Configuration & Precedence
 Wizard supports three levels of configuration. Highest priority wins:
@@ -52,30 +52,30 @@ Wizard supports three levels of configuration. Highest priority wins:
 - `--model NAME`
 
 2) Environment variables (good for CI/CD)
-- `DATAVIZHUB_LLM_PROVIDER` (e.g., `mock` for reproducible tests)
-- `DATAVIZHUB_LLM_MODEL`
+- `ZYRA_LLM_PROVIDER` (e.g., `mock` for reproducible tests)
+- `ZYRA_LLM_MODEL`
 - Provider-specific: `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OLLAMA_BASE_URL`
 
 3) Config file (persistent defaults)
-- Path: `~/.datavizhub_wizard.yaml`
+- Path: `~/.zyra_wizard.yaml`
 - Keys:
   - `provider`: `openai`, `ollama`, or `mock`
   - `model`: model name string
 
-Example `~/.datavizhub_wizard.yaml`:
+Example `~/.zyra_wizard.yaml`:
 ```
 provider: mock
 model: mistral
 ```
 
 Examples of precedence:
-- Config sets `provider: openai`, but CI exports `DATAVIZHUB_LLM_PROVIDER=mock` → mock is used.
-- Env sets `DATAVIZHUB_LLM_PROVIDER=openai`, user passes `--provider ollama` → ollama is used.
+- Config sets `provider: openai`, but CI exports `ZYRA_LLM_PROVIDER=mock` → mock is used.
+- Env sets `ZYRA_LLM_PROVIDER=openai`, user passes `--provider ollama` → ollama is used.
 
 ## How It Works
 1. Wizard sends your prompt to the selected provider (or mock) with system guidance.
-2. It extracts `datavizhub ...` commands (supports multiple fenced blocks, and bash prompts like `$ datavizhub ...`). Inline `#` comments outside quotes are stripped.
-3. Safety: only `datavizhub ...` lines are accepted for execution; any other lines are ignored.
+2. It extracts `zyra ...` commands (supports multiple fenced blocks, and bash prompts like `$ zyra...`). Inline `#` comments outside quotes are stripped.
+3. Safety: only `zyra ...` lines are accepted for execution; any other lines are ignored.
 4. In `--dry-run` mode, it prints the commands only (no session state changes). With execution, it asks for confirmation (unless `-y`) and runs commands sequentially using the internal CLI entrypoint.
 5. Execution stops at the first non‑zero return code; that code is returned by `wizard`.
 
@@ -97,10 +97,10 @@ Notes:
 
 Wizard keeps a command history you can browse and reuse.
 
-- Persistent file: `~/.datavizhub/wizard_history` (JSONL)
+- Persistent file: `~/.zyra/wizard_history` (JSONL)
   - One line per successful execution:
     ```json
-    { "ts": "2025-08-20T12:34:56Z", "cmd": "datavizhub visualize heatmap --input x.nc --var temp" }
+    { "ts": "2025-08-20T12:34:56Z", "cmd": "zyra visualize heatmap --input x.nc --var temp" }
     ```
   - Corrupted lines are skipped on load with a warning.
   - Consecutive duplicates are deduplicated when loading.
@@ -115,8 +115,8 @@ Wizard keeps a command history you can browse and reuse.
 Examples:
 ```
 > :history 5
-[1] datavizhub process subset --input a.nc --var t --output co.nc
-[2] datavizhub visualize heatmap --input co.nc --var temp
+[1] zyra process subset --input a.nc --var t --output co.nc
+[2] zyra visualize heatmap --input co.nc --var temp
 > !2   # retry
 > :edit 1   # edit before running
 > :save-history history.txt
@@ -126,47 +126,47 @@ Saved 2 command(s) to /path/to/history.txt
 ## Usage Examples
 
 - One‑shot (preview only):
-  - `datavizhub wizard --provider mock --prompt "Convert hrrr.grib2 to NetCDF." --dry-run`
+  - `zyra wizard --provider mock --prompt "Convert hrrr.grib2 to NetCDF." --dry-run`
 
 - One‑shot (execute with auto‑confirm, OpenAI):
-  - `OPENAI_API_KEY=... datavizhub wizard --prompt "Subset HRRR to Colorado and make a heatmap." -y`
+  - `OPENAI_API_KEY=... zyra wizard --prompt "Subset HRRR to Colorado and make a heatmap." -y`
 
 - Interactive (basic):
-  - `datavizhub wizard`
+  - `zyra wizard`
   - Flow example:
     - `> subset HRRR to Colorado` → suggests `... --output co.nc`
     - `> make a heatmap` → suggests using `--input co.nc` automatically
 
 - Config file (persistent defaults):
-  - Create `~/.datavizhub_wizard.yaml`:
+  - Create `~/.zyra_wizard.yaml`:
     ```yaml
     provider: mock
     model: mistral
     ```
   - Run one‑shot with defaults:
-    - `datavizhub wizard --prompt "convert input.nc to GeoTIFF" --dry-run`
+    - `zyra wizard --prompt "convert input.nc to GeoTIFF" --dry-run`
 
 - Logging (JSONL events):
   - Minimal logging:
-    - `datavizhub wizard --provider mock --prompt "convert" --dry-run --log`
+    - `zyra wizard --provider mock --prompt "convert" --dry-run --log`
   - Include raw LLM text:
-    - `datavizhub wizard --provider mock --prompt "convert" --dry-run --log --log-raw-llm`
+    - `zyra wizard --provider mock --prompt "convert" --dry-run --log --log-raw-llm`
 
 - Explain and Raw Output (preview aids):
   - Show raw model output first:
-    - `datavizhub wizard --provider mock --prompt "convert" --dry-run --show-raw`
+    - `zyra wizard --provider mock --prompt "convert" --dry-run --show-raw`
   - Preserve inline comments in preview (execution still strips them safely):
-    - `datavizhub wizard --provider mock --prompt "subset then plot" --dry-run --explain`
+    - `zyra wizard --provider mock --prompt "subset then plot" --dry-run --explain`
 
 ### Sample JSONL Log
 ```json
 {"schema_version":1,"session_id":"3f1c2a6b2bdf4e2f98d9a3a3d1e2c4ab","event_id":"2e7b1c3a4d5e6f708192a3b4c5d6e7f0","ts":"2025-08-19T18:25:43Z","type":"user_prompt","prompt":"convert","provider":"mock","model":null}
-{"schema_version":1,"session_id":"3f1c2a6b2bdf4e2f98d9a3a3d1e2c4ab","event_id":"9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d","ts":"2025-08-19T18:25:43Z","type":"dry_run","commands":["datavizhub process convert-format input.nc --format geotiff --output output.tif"],"provider":"mock","model":null}
-{"schema_version":1,"session_id":"3f1c2a6b2bdf4e2f98d9a3a3d1e2c4ab","event_id":"0f1e2d3c4b5a69788776655443322110","ts":"2025-08-19T18:25:43Z","type":"result","returncode":0,"ok":true,"commands":["datavizhub process convert-format input.nc --format geotiff --output output.tif"],"provider":"mock","model":null}
+{"schema_version":1,"session_id":"3f1c2a6b2bdf4e2f98d9a3a3d1e2c4ab","event_id":"9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d","ts":"2025-08-19T18:25:43Z","type":"dry_run","commands":["zyra process convert-format input.nc --format geotiff --output output.tif"],"provider":"mock","model":null}
+{"schema_version":1,"session_id":"3f1c2a6b2bdf4e2f98d9a3a3d1e2c4ab","event_id":"0f1e2d3c4b5a69788776655443322110","ts":"2025-08-19T18:25:43Z","type":"result","returncode":0,"ok":true,"commands":["zyra process convert-format input.nc --format geotiff --output output.tif"],"provider":"mock","model":null}
 ```
 
 ## Logging
-- Enable with `--log`. Logs are written to `~/.datavizhub/wizard_logs/YYYYMMDDTHHMMSSZ.jsonl`.
+- Enable with `--log`. Logs are written to `~/.zyra/wizard_logs/YYYYMMDDTHHMMSSZ.jsonl`.
 - Each line is JSON with structured events to aid debugging and replay:
   - Common fields on every event: `schema_version: 1`, `session_id`, and unique `event_id` (UUIDs) for correlation.
   - `user_prompt`: includes `provider` and `model` used.
@@ -180,9 +180,9 @@ Saved 2 command(s) to /path/to/history.txt
 The Wizard can ground suggestions using a structured capabilities manifest that lists available commands and their options.
 
 - Generation:
-  - `poetry run datavizhub generate-manifest` (writes to `src/datavizhub/wizard/datavizhub_capabilities.json` by default).
+  - `poetry run zyra generate-manifest` (writes to `src/zyra/wizard/zyra_capabilities.json` by default).
   - Use `-o /path/to/file.json` to write elsewhere.
-- Packaging: The manifest under `src/datavizhub/wizard/datavizhub_capabilities.json` is bundled with the package.
+- Packaging: The manifest under `src/zyra/wizard/zyra_capabilities.json` is bundled with the package.
 - Usage in Wizard: On each turn, Wizard loads the manifest (if present), selects relevant entries by keyword match against the user prompt, and prepends a short context like:
   - `- Relevant commands:`
   - `  - visualize heatmap: Generate heatmap images. Options: --input, --var, --output`
@@ -231,7 +231,7 @@ Before (legacy):
 ```json
 {
   "visualize heatmap": {
-    "description": "datavizhub visualize heatmap",
+    "description": "zyra visualize heatmap",
     "options": {
       "--input": "Path to .nc or .npy input",
       "--output": "Output PNG path"
@@ -244,7 +244,7 @@ After (enriched):
 ```json
 {
   "visualize heatmap": {
-    "description": "datavizhub visualize heatmap",
+    "description": "zyra visualize heatmap",
     "options": {
       "--input": {"help": "Path to .nc or .npy input", "path_arg": true, "type": "path"},
       "--output": {"help": "Output PNG path", "path_arg": true, "type": "path"},
@@ -269,9 +269,9 @@ After (enriched):
   in tooltips (e.g., `--cmap (default: viridis)`).
 
 ## Limitations (MVP)
-- The LLM must output explicit `datavizhub` commands; Wizard does not synthesize flags/arguments on its own beyond parsing.
+- The LLM must output explicit `zyra` commands; Wizard does not synthesize flags/arguments on its own beyond parsing.
 - Safety is basic (confirm or `--dry-run`). No sandbox or permission checks beyond what the underlying CLI performs.
- - None on persistence: config file is supported (`~/.datavizhub_wizard.yaml`).
+ - None on persistence: config file is supported (`~/.zyra_wizard.yaml`).
 
 ## Roadmap
 - Interactive session memory (retain context between prompts).
@@ -281,7 +281,7 @@ After (enriched):
 - Command explanations and optimization suggestions.
 
 ## Troubleshooting
-- “No datavizhub commands were suggested.”
+- “No zyra commands were suggested.”
   - Ask the model to output runnable commands in a fenced code block.
 - Provider errors (network/credentials):
   - Wizard falls back to mock suggestions and continues; set `--provider mock` to avoid network entirely.
