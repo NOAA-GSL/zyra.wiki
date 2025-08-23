@@ -30,6 +30,27 @@ Zyra is:
 Whether you’re a **researcher**, **educator**, or **curious learner**, Zyra gives you a toolkit to turn data into something meaningful.
 
 ---
+## Quickstart
+
+Install Zyra from PyPI:
+
+```bash
+pip install zyra
+```
+
+Run an example workflow:
+
+```bash
+zyra acquire --source demo-weather
+zyra process --filter "last24h"
+zyra visualize --type line --output weather_plot.png
+```
+
+This will save a **line chart of demo weather data** as `weather_plot.png`. 🎉  
+
+👉 For more details, see the [Getting Started Guide](https://github.com/NOAA-GSL/zyra/wiki/Getting-Started).
+
+---
 
 ## Technical Introduction
 
