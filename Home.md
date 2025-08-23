@@ -104,6 +104,16 @@ Want to dive deeper? Here are some key wiki pages:
 - [Wizard Interactive Assistant](https://github.com/NOAA-GSL/zyra/wiki/Wizard-Interactive-Assistant) – Plans for a guided CLI workflow builder.
 - [n8n Integration Plan](https://github.com/NOAA-GSL/zyra/wiki/n8n-Integration-Plan-for-Zyra) – Connecting Zyra with external automation tools.
 
+Jump into modules and documentation:
+
+- [Introduction (Wiki)](https://github.com/NOAA-GSL/zyra/wiki/Introduction) – High-level overview and design philosophy.  
+- [Pipeline Patterns (Wiki)](https://github.com/NOAA-GSL/zyra/wiki/Pipeline-Patterns) – Reusable workflow templates and patterns.  
+- [CLI Reference (Docs)](https://noaa-gsl.github.io/zyra/api/zyra.cli.html) – Full API and command options for the CLI.  
+- [Visualization Module (Docs)](https://noaa-gsl.github.io/zyra/api/zyra.visualization.html) – Visualization tools, managers, and usage guides.  
+- [Data Processing Module (Docs)](https://noaa-gsl.github.io/zyra/api/zyra.processing.html) – GRIB, NetCDF, video processing, and data transformations.  
+- [Acquisition & Connectors (Docs)](https://noaa-gsl.github.io/zyra/api/zyra.connectors.html) – Ingest data from various sources like FTP, HTTP/S, S3, and Vimeo.  
+- [Utilities (Docs)](https://noaa-gsl.github.io/zyra/api/zyra.utils.html) – Credential management, file handling, logging, and time utilities.
+
 ---
 
 ## Get Involved
