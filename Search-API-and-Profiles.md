@@ -1,3 +1,5 @@
+# Search API and Profiles
+
 Zyra exposes dataset discovery via the CLI and the HTTP API. Searches can be
 performed against the packaged SOS catalog, custom local catalogs, and remote
 OGC sources (WMS and OGC API - Records). Scoring is field-weighted and can be
@@ -43,11 +45,27 @@ Flags:
 - `--include-local`: include local when remote is specified
 - Output: table (default), `--json`, `--yaml`
 
+## Enrichment (CLI and API)
+
+Zyra supports optional metadata enrichment at three levels: `shallow`, `capabilities`, and `probe`.
+
+- Shallow: heuristics from existing fields (fast, offline-friendly).
+- Capabilities: parse remote descriptors (WMS, OGC Records, STAC; supports local files when offline).
+- Probe: inspect data assets (NetCDF/GeoTIFF) with strict size and time guards; requires optional libs (`xarray`, `rasterio`).
+
+Flags (CLI and API):
+
+- `enrich`: `shallow|capabilities|probe`
+- `enrich_timeout`, `enrich_workers`, `cache_ttl`
+- Guards: `offline`, `https_only`, `allow_hosts`, `deny_hosts`, `max_probe_bytes`
+
+Profiles can provide defaults (e.g., spatial bbox/CRS) and license policies. When no profile is provided and the local SOS catalog is included, Zyra auto-applies the SOS defaults to `sos-catalog` items only.
+
 ## HTTP API
 
 Endpoints:
 
-- `GET /search` — query via URL params; returns items
+- `GET /search` — query via URL params; returns items (supports enrichment)
 - `POST /search` — JSON body; set `analyze: true` to include LLM-assisted `analysis`
 
 Query params:
@@ -61,18 +79,19 @@ Query params:
 - `ogc_records`: comma-separated list of items URLs
 - `remote_only`: boolean
 - `include_local`: boolean
+- Enrichment and guards (optional): `enrich`, `enrich_timeout`, `enrich_workers`, `cache_ttl`, `offline`, `https_only`, `allow_hosts`, `deny_hosts`, `max_probe_bytes`
 
 Response: JSON array of items with fields:
 
 - `id`, `name`, `description`, `source` (`sos-catalog` | `ogc-wms` | `ogc-records`), `format`, `uri`
 
-Examples:
+Examples (search only):
 
 - `GET /search?q=tsunami&profile=sos&limit=5`
 - `GET /search?q=Temperature&ogc_wms=https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?service=WMS%26request=GetCapabilities`
 - `GET /search?q=landsat&profile=pygeoapi&limit=5`
 
-POST with analysis:
+POST with enrichment and analysis:
 
 ```bash
 curl -sS -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' \
@@ -81,9 +100,25 @@ curl -sS -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' \
         "query": "tsunami history datasets",
         "limit": 20,
         "profile": "sos",
+        "enrich": "shallow",
         "analyze": true
       }' | python -m json.tool
 ```
+
+## Transform: Batch Enrich
+
+Use `transform enrich-datasets` to enrich an items JSON file (list or `{ "items": [...] }`) with the same options available to the API and `zyra search`:
+
+```
+zyra transform enrich-datasets \
+  --items-file items.json \
+  --enrich shallow \
+  --profile sos \
+  --offline \
+  --output enriched.json
+```
+
+Each item should contain: `id`, `name`, `description`, `source`, `format`, `uri`.
 
 ### Offline testing with local files
 
