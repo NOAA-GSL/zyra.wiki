@@ -10,17 +10,17 @@ customized with profiles.
 Examples:
 
 - Local SOS (bundled profile):
-  - `zyra search "tsunami" --profile sos`
+  - `zyra search --query "tsunami" --profile sos`
 - Custom catalog file:
-  - `zyra search "temperature" --catalog-file pkg:zyra.assets.metadata/sos_dataset_metadata.json --json`
+  - `zyra search --query "temperature" --catalog-file pkg:zyra.assets.metadata/sos_dataset_metadata.json --json`
 - OGC WMS (remote-only by default when remote endpoints provided):
-  - `zyra search "Temperature" --ogc-wms "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?service=WMS&request=GetCapabilities"`
+  - `zyra search --query "Temperature" --ogc-wms "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?service=WMS&request=GetCapabilities"`
 - OGC API - Records:
-  - `zyra search "lake" --ogc-records "https://demo.pygeoapi.io/master/collections/lakes/items?limit=100" --remote-only`
+  - `zyra search --query "lake" --ogc-records "https://demo.pygeoapi.io/master/collections/lakes/items?limit=100" --remote-only`
 - Combine sources via profile file:
-  - `zyra search "temperature" --profile-file ./samples/profiles/sos.json --json`
+  - `zyra search --query "temperature" --profile-file ./samples/profiles/sos.json --json`
 - Include local alongside remote:
-  - `zyra search "Temperature" --ogc-wms <cap-url> --include-local`
+  - `zyra search --query "Temperature" --ogc-wms <cap-url> --include-local`
 
 ### Semantic Search (LLM-assisted)
 
@@ -31,11 +31,12 @@ Examples:
 ### Semantic Analysis (LLM ranking)
 
 - Perform a broad search and let the LLM summarize and rank results:
-  - `zyra search --semantic-analyze --query "tsunami history datasets" --limit 20 --json`
+  - `zyra search --semantic-analyze --query "hurricanes that have hit new orleans" --limit 20 --json`
   - Output includes `analysis.summary` and `analysis.picks` (IDs with reasons).
 
 Flags:
 
+- `--query`, `-q`: search string (alternative to the positional `query`)
 - `--catalog-file`: path or `pkg:module/resource`
 - `--profile`: bundled name under `zyra.assets.profiles` (e.g., `sos`, `gibs`, `pygeoapi`)
 - `--profile-file`: external JSON profile
@@ -129,8 +130,8 @@ When outbound network is unavailable, you can point OGC sources to local files:
 
 CLI equivalents:
 
-- `zyra search "temperature" --ogc-wms file:samples/ogc/sample_wms_capabilities.xml`
-- `zyra search "precip" --ogc-records file:samples/ogc/sample_records.json`
+- `zyra search --query "temperature" --ogc-wms file:samples/ogc/sample_wms_capabilities.xml`
+- `zyra search --query "precip" --ogc-records file:samples/ogc/sample_records.json`
 
 ## Profiles
 
