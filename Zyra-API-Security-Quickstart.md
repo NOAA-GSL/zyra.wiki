@@ -4,7 +4,8 @@ This page describes how to enable and use API key authentication, how WebSocket 
 
 - Enable with an environment variable:
   - `ZYRA_API_KEY`: the required API key value
-  - `ZYRA_API_KEY_HEADER` (optional): header name (default: `X-API-Key`)
+- `ZYRA_API_KEY_HEADER` (optional): header name (default: `X-API-Key` via `API_KEY_HEADER`)
+- Legacy envs are recognized: `DATAVIZHUB_API_KEY`, `DATAVIZHUB_API_KEY_HEADER`
 - Effect:
   - All HTTP routes in the CLI, Files, and Jobs routers require the API key header
   - OpenAPI docs (`/docs`, `/redoc`) remain readable without a key
@@ -54,7 +55,7 @@ assert r.status_code == 200
 
 CORS is restrictive by default. Enable explicitly via environment variables:
 
-- Allow all (dev only): `Zyra_CORS_ALLOW_ALL=1`
+- Allow all (dev only): `ZYRA_CORS_ALLOW_ALL=1`
 - Specific origins (recommended for prod):
   - `ZYRA_CORS_ORIGINS="https://app.example.com,https://tools.example.org"`
 
@@ -67,6 +68,21 @@ The server then enables:
 
 - Run the API behind Nginx/Caddy for HTTPS termination and WS upgrade support
 - Ensure the proxy preserves `Host`, supports WebSocket upgrade headers, and forwards custom headers (e.g., `X-API-Key`)
+- When mounting under a subpath, set `API_ROOT_PATH` (e.g., `/zyra`) so links and OpenAPI include the prefix.
+
+## MCP and WebSocket Auth
+
+- MCP HTTP (`POST /v1/mcp`): same header as other HTTP routes (default `X-API-Key`).
+- MCP WebSocket (`/v1/ws/mcp`): use `?api_key=<key>` when enabled.
+- Jobs WebSocket (`/ws/jobs/{job_id}`): also uses `?api_key=<key>` when enabled; server closes with code 1008 when missing/invalid.
+
+## Throttling Failed Auth Attempts
+
+Tune small in-memory delays and throttling for repeated failures via:
+
+- `ZYRA_AUTH_FAILS_PER_WINDOW` (default 10)
+- `ZYRA_AUTH_WINDOW_SECONDS` (default 60)
+- `ZYRA_AUTH_FAIL_DELAY_MS` (default 100)
 
 ## Future: Rate Limiting and Observability
 
