@@ -35,12 +35,12 @@ Zyra evokes growth and flow — small seeds of data can flourish into full workf
 
 ## Start Here
 
-- Overview: Introduction.md
-- Stages: Workflow-Stages.md
-- Quickstart: Getting-Started-with-Zyra.md
-- Install & Extras: Install-Extras.md
-- Patterns: Pipeline-Patterns.md
-- Stage Examples: Stage-Examples.md
+- Overview: [Introduction](Introduction)
+- Stages: [Workflow Stages](Workflow-Stages)
+- Quickstart: [Getting Started](Getting-Started-with-Zyra)
+- Install & Extras: [Install & Extras](Install-Extras)
+- Patterns: [Pipeline Patterns](Pipeline-Patterns)
+- Stage Examples: [Stage Examples](Stage-Examples)
 - CLI Reference: https://noaa-gsl.github.io/zyra/api/zyra.cli.html
 
 ---
@@ -49,8 +49,8 @@ Zyra evokes growth and flow — small seeds of data can flourish into full workf
 
 ### Assistant & Guidance
 - [![Chat with Zyra Assistant](https://img.shields.io/badge/ChatGPT-Zyra%20Assistant-00A67E?logo=openai&logoColor=white)](https://chatgpt.com/g/g-6897a3dd5a7481918a55ebe3795f7a26-zyra-assistant)
-- Zyra Assistant Instructions: Zyra-Assistant-Instructions.md
-- Wizard Assistant: Wizard-Interactive-Assistant.md
+- Zyra Assistant Instructions: [Zyra-Assistant-Instructions](Zyra-Assistant-Instructions)
+- Wizard Assistant: [Wizard-Interactive-Assistant](Wizard-Interactive-Assistant)
 
 ### Module Docs
 - Connectors: https://noaa-gsl.github.io/zyra/api/zyra.connectors.html
@@ -59,25 +59,25 @@ Zyra evokes growth and flow — small seeds of data can flourish into full workf
 - Transform: https://noaa-gsl.github.io/zyra/api/zyra.transform.html
 - Utils: https://noaa-gsl.github.io/zyra/api/zyra.utils.html
 
-### API & Deployment
-- API Routers and Endpoints: Zyra-API-Routers-and-Endpoints.md
+- ### API & Deployment
+- API Routers & Endpoints: [Zyra-API-Routers-and-Endpoints](Zyra-API-Routers-and-Endpoints)
 - API (module docs): https://noaa-gsl.github.io/zyra/api/zyra.api.html
-- Security Quickstart: Zyra-API-Security-Quickstart.md
-- Containers Overview: Zyra-Containers-Overview-and-Usage.md
+- Security Quickstart: [Zyra-API-Security-Quickstart](Zyra-API-Security-Quickstart)
+- Containers Overview: [Zyra-Containers-Overview-and-Usage](Zyra-Containers-Overview-and-Usage)
 
 ### Policies & Discovery
-- Privacy & Data Usage: Privacy-and-Data-Usage-Best-Practices-for-Zyra.md
-- Search API & Profiles: Search-API-and-Profiles.md
-- Glossary & Terminology: Glossary-and-Terminology.md
+- Privacy & Data Usage: [Privacy-and-Data-Usage-Best-Practices-for-Zyra](Privacy-and-Data-Usage-Best-Practices-for-Zyra)
+- Search API & Profiles: [Search-API-and-Profiles](Search-API-and-Profiles)
+- Glossary & Terminology: [Glossary-and-Terminology](Glossary-and-Terminology)
 
 ### Ideas & Showcase
-- Insights from Similar Tools: Enhancing-Zyra-Through-Insights-from-Similar-Tools.md
-- Showcase & Use Cases: Showcase-and-Use-Cases.md
+- Insights from Similar Tools: [Enhancing-Zyra-Through-Insights-from-Similar-Tools](Enhancing-Zyra-Through-Insights-from-Similar-Tools)
+- Showcase & Use Cases: [Showcase-and-Use-Cases](Showcase-and-Use-Cases)
 
 ### Quick Help
-- CLI Cheatsheet: CLI-Cheatsheet.md
-- FAQ & Troubleshooting: FAQ-and-Troubleshooting.md
-- Dataset Enrichment: Dataset-Enrichment.md
+- CLI Cheatsheet: [CLI-Cheatsheet](CLI-Cheatsheet)
+- FAQ & Troubleshooting: [FAQ-and-Troubleshooting](FAQ-and-Troubleshooting)
+- Dataset Enrichment: [Dataset-Enrichment](Dataset-Enrichment)
 
 ---
 
@@ -85,7 +85,7 @@ Zyra evokes growth and flow — small seeds of data can flourish into full workf
 
 - Repository: https://github.com/NOAA-GSL/zyra
 - Discussions: https://github.com/NOAA-GSL/zyra/discussions
-- Contributing: CONTRIBUTING.md
+- Contributing: https://github.com/NOAA-GSL/zyra/blob/main/CONTRIBUTING.md
 
 ---
 
