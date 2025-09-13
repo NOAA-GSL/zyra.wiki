@@ -59,7 +59,7 @@ Zyra evokes growth and flow — small seeds of data can flourish into full workf
 - Transform: https://noaa-gsl.github.io/zyra/api/zyra.transform.html
 - Utils: https://noaa-gsl.github.io/zyra/api/zyra.utils.html
 
-- ### API & Deployment
+### API & Deployment
 - API Routers & Endpoints: [Zyra-API-Routers-and-Endpoints](Zyra-API-Routers-and-Endpoints)
 - API (module docs): https://noaa-gsl.github.io/zyra/api/zyra.api.html
 - Security Quickstart: [Zyra-API-Security-Quickstart](Zyra-API-Security-Quickstart)
