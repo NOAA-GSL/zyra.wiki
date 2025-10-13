@@ -1,4 +1,4 @@
-This page captures the unified credential workflow. It summarizes how CLI, API, and MCP surfaces resolve secrets, the aliasing rules that keep behavior consistent, and concrete examples you can copy into your own smoke tests.
+This page captures the unified credential workflow added for Issue #75. It summarizes how CLI, API, and MCP surfaces resolve secrets, the aliasing rules that keep behavior consistent, and concrete examples you can copy into your own smoke tests.
 
 ## Key Concepts
 
@@ -54,6 +54,45 @@ zyra disseminate ftp -i artifact.bin ftp://dataserver.example.com/outbox/artifac
   --credential-file secrets.env \
   --credential user=@FTP_USER \
   --credential password=@FTP_PASS
+```
+
+### Discovery Search APIs
+
+```bash
+# Query an authenticated search endpoint with the same credential semantics
+zyra search api --url https://catalog.example/api \
+  --query "hrrr" \
+  --credential token=$CATALOG_TOKEN \
+  --auth bearer:$CATALOG_TOKEN
+
+# Override credentials for a specific endpoint while keeping global defaults
+zyra search api \
+  --url https://catalog.example/api \
+  --url https://staging.example/api \
+  --query "wind" \
+  --credential token=$GLOBAL_TOKEN \
+  --url-credential https://staging.example/api token=$STAGING_TOKEN
+
+# Echo a header end-to-end (httpbin)
+zyra acquire api \
+  --url https://httpbin.org/anything \
+  --method GET \
+  --auth bearer:demo-token \
+  --output - | head
+
+# Authenticated discovery against GitHub
+export GITHUB_USER="your-username"
+export GITHUB_TOKEN="ghp_yourtoken"
+zyra search api \
+  --url https://api.github.com \
+  --query placeholder \
+  --endpoint search/repositories \
+  --qp q \
+  --param q=language:python \
+  --result-key items \
+  --auth basic:$GITHUB_USER:$GITHUB_TOKEN \
+  --limit 3 \
+  --json
 ```
 
 ## API & MCP Integration
