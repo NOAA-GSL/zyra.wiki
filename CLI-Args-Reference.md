@@ -11,7 +11,7 @@ Per-command argument reference for every stage command in Zyra **0.1.54**, gener
 | `visualize` | `visualization`, `render` | `animate`, `compose-video`, `contour`, `heatmap`, `interactive`, `sos`, `timeseries`, `vector` | [Args-Visualize](Args-Visualize) |
 | `narrate` | — | `describe`, `swarm` | [Args-Narrate](Args-Narrate) |
 | `verify` | — | `evaluate` | [Args-Verify](Args-Verify) |
-| `decimate` | `decimation`, `export`, `disseminate` | `ftp`, `local`, `post`, `s3`, `vimeo` | [Args-Decimate](Args-Decimate) |
+| `export` | `decimation`, `deciminate`, `disseminate` | `ftp`, `local`, `post`, `s3`, `vimeo` | [Args-Export](Args-Export) |
 
 ## Regenerating
 
