@@ -1,13 +1,13 @@
 Write results out to local disk, FTP, S3, HTTP POST, or Vimeo.
 
-Aliases accepted for `stage:` — `decimation`, `export`, `disseminate`.
+Aliases accepted for `stage:` — `decimation`, `decimate`, `disseminate`.
 
 Generated from Zyra **0.1.54**. See [Pipeline Schema](Pipeline-Schema) for how `args` keys become CLI flags.
 
 **Commands:** [`ftp`](#decimate-ftp) · [`local`](#decimate-local) · [`post`](#decimate-post) · [`s3`](#decimate-s3) · [`vimeo`](#decimate-vimeo)
 
 ---
-### `decimate ftp`
+### `export ftp`
 
 Upload stdin or an input file to an FTP destination path.
 
@@ -32,7 +32,7 @@ Upload stdin or an input file to an FTP destination path.
 
 **Chaining:** writes via `--path`.
 
-### `decimate local`
+### `export local`
 
 Write stdin or an input file to a local destination path, creating parent directories as needed.
 
@@ -53,7 +53,7 @@ Write stdin or an input file to a local destination path, creating parent direct
 
 **Chaining:** writes via `--path`.
 
-### `decimate post`
+### `export post`
 
 HTTP POST stdin or an input file to a URL with optional content-type.
 
@@ -79,7 +79,7 @@ HTTP POST stdin or an input file to a URL with optional content-type.
 
 **Chaining:** writes via `--url`.
 
-### `decimate s3`
+### `export s3`
 
 Upload stdin or an input file to Amazon S3, specified by s3:// URL or bucket/key.
 
@@ -98,7 +98,7 @@ Upload stdin or an input file to Amazon S3, specified by s3:// URL or bucket/key
 
 **Chaining:** writes via `--url`.
 
-### `decimate vimeo`
+### `export vimeo`
 
 Upload a new video to Vimeo or replace an existing video by URI. Optionally set title and description.
 
